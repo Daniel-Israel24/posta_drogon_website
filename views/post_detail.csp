@@ -1,0 +1,49 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Post details — Posta</title>
+    <style>
+        :root { color-scheme: dark; --bg: #020617; --surface: #111827; --text: #e2e8f0; --muted: #94a3b8; --accent: #38bdf8; --border: rgba(148,163,184,.16); --danger: #fb7185; }
+        body { margin: 0; min-height: 100vh; background: #020617; color: var(--text); font-family: Inter, system-ui, sans-serif; }
+        .page { width: min(980px, calc(100% - 32px)); margin: 0 auto; padding: 48px 0; }
+        .panel { background: rgba(15,23,42,.96); border: 1px solid var(--border); border-radius: 28px; padding: 36px; box-shadow: 0 30px 60px rgba(0,0,0,.25); }
+        .meta { display: flex; gap: 12px; flex-wrap: wrap; color: var(--muted); margin-bottom: 24px; }
+        .meta span { white-space: nowrap; }
+        .title { margin: 0 0 20px; font-size: clamp(2rem, 3vw, 3rem); }
+        .content { line-height: 1.85; color: var(--muted); margin-bottom: 32px; }
+        .actions { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 30px; }
+        .button { border: none; border-radius: 16px; background: var(--accent); color: #020617; padding: 14px 20px; font-weight: 700; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; }
+        .button.secondary { background: rgba(148,163,184,.14); color: var(--text); }
+        .button.danger { background: var(--danger); color: #fff; }
+        form.inline { display: inline; }
+    </style>
+</head>
+<body>
+    <div class="page">
+        <div class="panel">
+            <%c++ auto title = @@.get<std::string>("title"); %>
+            <%c++ auto content = @@.get<std::string>("content"); %>
+            <%c++ auto authorName = @@.get<std::string>("authorName"); %>
+            <%c++ auto createdAt = @@.get<std::string>("createdAt"); %>
+            <%c++ auto updatedAt = @@.get<std::string>("updatedAt"); %>
+            <%c++ auto id = @@.get<int>("id"); %>
+            <%c++ bool isOwner = @@.get<bool>("isOwner"); %>
+            <div class="meta"><span>By {% authorName %}</span><span>•</span><span>{% createdAt %}</span><span>•</span><span>Updated: {% updatedAt %}</span></div>
+            <h1 class="title">{% title %}</h1>
+            <div class="content">{% content %}</div>
+            <div class="actions">
+                <a class="button secondary" href="/">Back to feed</a>
+                <%c++ if (isOwner) { %>
+                    <a class="button" href="/post/update/{% id %}">Edit post</a>
+                    <form class="inline" action="/post/delete/{% id %}" method="post">
+                        <button class="button danger" type="submit">Delete post</button>
+                    </form>
+                <%c++ } else { %>
+                    <a class="button" href="/signup">Join the community</a>
+                <%c++ } %>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

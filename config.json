@@ -1,0 +1,31 @@
+﻿{"db_clients":[{"name":"default","rdbms":"sqlite3","filename":"../posta.db","number_of_connections":1,"timeout":-1.0}],"app":{"number_of_threads":1,"enable_session":true,"session_timeout":3600,"session_same_site":"Lax","session_cookie_key":"POSTA_SESSION","session_max_age":3600,"document_root":"./","home_page":"index.html","use_implicit_page":true,"implicit_page":"index.html","locations":[{"uri_prefix":"/static/","alias":"","is_case_sensitive":false,"allow_all":true,"is_recursive":true,"filters":[]}],"load_dynamic_views":false,"dynamic_views_path":["./views"],"json_parser_stack_limit":1000,"enable_unicode_escaping_in_json":true,"float_precision_in_json":{"precision":0,"precision_type":"significant"},"use_sendfile":true,"use_gzip":true,"use_brotli":false,"static_files_cache_time":5,"log":{"use_spdlog":false,"log_level":"DEBUG"},"run_as_daemon":false,"handle_sig_term":true,"relaunch_on_error":false}, 
+    "plugins": [
+        {
+            //name: The class name of the plugin
+            "name": "drogon::plugin::PromExporter",
+            //dependencies: Plugins that the plugin depends on. It can be commented out
+            "dependencies": [],
+            //config: The configuration of the plugin. This json object is the parameter to initialize the plugin.
+            //It can be commented out
+            "config": {
+                "path": "/metrics"
+            }
+        },
+        {
+            "name": "drogon::plugin::AccessLogger",
+            "dependencies": [],
+            "config": {
+                "use_spdlog": false,
+                "log_path": "",
+                "log_format": "",
+                "log_file": "access.log",
+                "log_size_limit": 0,
+                "use_local_time": true,
+                "log_index": 0,
+                // "show_microseconds": true,
+                // "custom_time_format": "",
+                // "use_real_ip": false
+            }
+        }
+    ]
+}

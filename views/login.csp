@@ -1,0 +1,67 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login — Posta</title>
+    <style>
+        :root {
+            color-scheme: dark;
+            --bg: #020617;
+            --surface: #111827;
+            --text: #e2e8f0;
+            --muted: #94a3b8;
+            --accent: #38bdf8;
+            --border: rgba(148,163,184,.16);
+        }
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background: radial-gradient(circle at top left, rgba(56,189,248,.16), transparent 24%),
+                        linear-gradient(180deg, #020617 0%, #0f172a 100%);
+            color: var(--text);
+            font-family: Inter, system-ui, sans-serif;
+            display: grid;
+            place-items: center;
+            padding: 32px;
+        }
+        .card {
+            width: min(520px, 100%);
+            background: rgba(15,23,42,.95);
+            border: 1px solid var(--border);
+            border-radius: 28px;
+            padding: 36px;
+            box-shadow: 0 30px 80px rgba(0,0,0,.3);
+        }
+        h1 { margin-top: 0; font-size: 2.5rem; }
+        p { color: var(--muted); line-height: 1.8; }
+        label { display: block; margin-top: 20px; color: var(--muted); font-size: .95rem; }
+        input { width: 100%; margin-top: 10px; border: 1px solid var(--border); border-radius: 16px; background: #0f172a; color: var(--text); padding: 14px 16px; font-size: 1rem; }
+        button { margin-top: 28px; width: 100%; border: none; border-radius: 16px; background: var(--accent); color: #020617; padding: 16px; font-weight: 700; cursor: pointer; }
+        .links { margin-top: 22px; display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+        .links a { color: var(--accent); text-decoration: none; }
+        .message { margin-top: 18px; padding: 16px; border-radius: 16px; background: rgba(248,113,113,.14); color: #fecaca; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h1>Welcome back</h1>
+        <p>Login with your username or email to manage posts and access your account.</p>
+        <%c++ auto errorMsg = @@.get<std::string>("errorMsg"); %>
+        <%c++ auto identifier = @@.get<std::string>("identifier"); %>
+        <%c++ if (!errorMsg.empty()) { %>
+        <div class="message">{% errorMsg %}</div>
+        <%c++ } %>
+        <form action="/login" method="post">
+            <label for="identifier">Username or email</label>
+            <input id="identifier" name="identifier" value="{% identifier %}" placeholder="e.g. jane.doe or janedoe" required />
+            <label for="password">Password</label>
+            <input id="password" name="password" type="password" placeholder="Enter your password" required />
+            <button type="submit">Login</button>
+        </form>
+        <div class="links">
+            <span>New to Posta?</span>
+            <a href="/signup">Create an account</a>
+        </div>
+    </div>
+</body>
+</html>

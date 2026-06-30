@@ -1,0 +1,57 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Post — Posta</title>
+    <style>
+        :root {
+            color-scheme: dark;
+            --bg: #020617;
+            --panel: #111827;
+            --text: #e2e8f0;
+            --muted: #94a3b8;
+            --accent: #38bdf8;
+            --border: rgba(148,163,184,.16);
+        }
+        body { margin: 0; min-height: 100vh; background: #020617; color: var(--text); font-family: Inter, system-ui, sans-serif; }
+        .page { width: min(900px, calc(100% - 32px)); margin: 0 auto; padding: 48px 0; }
+        .panel { background: rgba(15,23,42,.96); border: 1px solid var(--border); border-radius: 28px; padding: 36px; box-shadow: 0 30px 60px rgba(0,0,0,.25); }
+        h1 { margin-top: 0; font-size: clamp(2rem, 3vw, 2.8rem); }
+        .description { color: var(--muted); margin: 12px 0 28px; }
+        label { display: block; margin-top: 20px; font-size: .95rem; color: var(--muted); }
+        input, textarea { width: 100%; margin-top: 10px; border-radius: 16px; border: 1px solid var(--border); background: #0f172a; color: var(--text); padding: 14px 16px; font-size: 1rem; }
+        textarea { min-height: 260px; resize: vertical; }
+        .actions { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 14px; margin-top: 28px; }
+        .button { border: none; border-radius: 16px; background: var(--accent); color: #020617; padding: 16px 22px; font-weight: 700; cursor: pointer; }
+        .secondary { background: rgba(148,163,184,.14); color: var(--text); text-decoration: none; display: inline-flex; align-items: center; justify-content: center; padding: 16px 22px; border-radius: 16px; }
+        .message { margin-bottom: 20px; padding: 16px; border-radius: 16px; background: rgba(248,113,113,.14); color: #fecaca; }
+    </style>
+</head>
+<body>
+    <div class="page">
+        <div class="panel">
+            <h1>Create a new post</h1>
+            <p class="description">Write, save and publish your next story with a polished editor experience.</p>
+            <%c++ auto errorMsg = @@.get<std::string>("errorMsg"); %>
+            <%c++ auto title = @@.get<std::string>("title"); %>
+            <%c++ auto slug = @@.get<std::string>("slug"); %>
+            <%c++ auto content = @@.get<std::string>("content"); %>
+            <%c++ if (!errorMsg.empty()) { %>
+            <div class="message">{% errorMsg %}</div>
+            <%c++ } %>
+            <form action="/post/create" method="post">
+                <label for="title">Title</label>
+                <input id="title" name="title" value="{% title %}" placeholder="Give your post a strong title" required />
+                <label for="slug">Slug (optional)</label>
+                <input id="slug" name="slug" value="{% slug %}" placeholder="friendly-slug-for-url" />
+                <label for="content">Content</label>
+                <textarea id="content" name="content" placeholder="Start writing your post here..." required>{% content %}</textarea>
+                <div class="actions">
+                    <a class="secondary" href="/">Back to posts</a>
+                    <button class="button" type="submit">Publish post</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</body>
+</html>
